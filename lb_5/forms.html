@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Учебные формы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="content-body">
+    <h1>Практические задания</h1>
+
+    <!-- Задание 2 -->
+    <div class="task-block">
+        <h3>Задание 2. Многострочное поле (Textarea)</h3>
+        <form action="index.html" method="get">
+            <textarea name="address" rows="5" cols="40">Ваши комментарии</textarea>
+            <br><br>
+            <input type="submit" value="Отправить">
+            <input type="reset" value="Очистить">
+        </form>
+    </div>
+
+    <!-- Задание 3 -->
+    <div class="task-block">
+        <h3>Задание 3. Раскрывающиеся списки (Select)</h3>
+        <form action="index.html" method="get">
+            <table>
+                <tr>
+                    <td>Выберите категорию проекта:</td>
+                    <td>
+                        <select name="kategoria">
+                            <option value="townhouse">Проекты таунхаусов и блокированных домов</option>
+                            <option value="two_family">Проекты домов на две семьи</option>
+                            <option value="uzkie">Проекты узких домов</option>
+                            <option value="banya">Проекты бань</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Выберите материал:</td>
+                    <td>
+                        <select name="material">
+                            <option value="kirpich">Проекты кирпичных домов</option>
+                            <option value="gazo_peno">Проекты домов из газобетона и пенобетона</option>
+                            <option value="brus_brevno">Проекты домов из бруса и бревна</option>
+                            <option value="karkas">Проекты каркасных домов</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <br>
+            <input type="submit" value="Отправить">
+            <input type="reset" value="Очистить">
+        </form>
+    </div>
+
+    <!-- Задание 5 -->
+    <div class="task-block">
+        <h3>Задание 5. Radio (Возраст)</h3>
+        <form action="index.html" method="get">
+            <table border="1" cellpadding="5" cellspacing="0">
+                <tr><td>до 18</td><td><input type="radio" name="age" value="under18" checked></td></tr>
+                <tr><td>18-50</td><td><input type="radio" name="age" value="18-50"></td></tr>
+                <tr><td>Старше 50</td><td><input type="radio" name="age" value="over50"></td></tr>
+            </table>
+            <br>
+            <input type="submit" value="Отправить">
+            <input type="reset" value="Очистить">
+        </form>
+    </div>
+
+    <!-- Задание 6 -->
+    <div class="task-block">
+        <h3>Задание 6. Checkbox (Флажки)</h3>
+        <form action="index.html" method="get">
+            <table border="1" cellpadding="5" cellspacing="0" width="400px">
+                <tr><td>Проекты таунхаусов и блокированных домов</td><td><input type="checkbox" name="p1" value="townhouse"></td></tr>
+                <tr><td>Проекты домов на две семьи</td><td><input type="checkbox" name="p2" value="two_family"></td></tr>
+                <tr><td>Проекты узких домов</td><td><input type="checkbox" name="p3" value="uzkie"></td></tr>
+                <tr><td>Проекты бань</td><td><input type="checkbox" name="p4" value="banya"></td></tr>
+                <tr><td>Проекты кирпичных домов</td><td><input type="checkbox" name="p5" value="kirpich"></td></tr>
+                <tr><td>Проекты домов из газобетона и пенобетона</td><td><input type="checkbox" name="p6" value="gazo_peno"></td></tr>
+                <tr><td>Проекты домов из бруса и бревна</td><td><input type="checkbox" name="p7" value="brus_brevno"></td></tr>
+                <tr><td>Проекты каркасных домов</td><td><input type="checkbox" name="p8" value="karkas"></td></tr>
+            </table>
+            <br>
+            <input type="submit" value="Отправить">
+            <input type="reset" value="Очистить">
+        </form>
+    </div>
+
+    <!-- Задание 8 -->
+    <div class="task-block">
+        <h3>Задание 8. Текстовые поля</h3>
+        <form action="index.html" method="get">
+            <table border="1" cellpadding="5" cellspacing="0" width="400px">
+                <tr><td>Фамилия, имя, отчество*</td><td><input type="text" name="fio" required></td></tr>
+                <tr><td>Телефон*</td><td><input type="text" name="phone" required></td></tr>
+                <tr><td>E-mail*</td><td><input type="text" name="email" required></td></tr>
+                <tr><td>Адрес*</td><td><input type="text" name="address" required></td></tr>
+            </table>
+            <br>
+            <input type="submit" value="Отправить">
+            <input type="reset" value="Очистить">
+        </form>
+    </div>
+</body>
+</html>

@@ -1,180 +1,142 @@
-/* Общие сбросы */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
+/* Общие стили */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; font-size: 13px; color: #000; background: #fff; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: #a52a2a; text-decoration: none; }
+a:hover { color: #0033cc; text-decoration: underline; }
 
-body {
-    background-color: #f4f4f4;
-}
+.wrapper { max-width: 1000px; margin: 0 auto; }
 
-/* --- ШАПКА САЙТА (Flexbox) --- */
-header {
-    width: 100%;
-    height: 200px;
-    background-image: url('img/shapka_div.jpg');
-    background-size: cover;
-    background-position: center;
-    border-bottom: 3px solid #336699;
-}
+/* Шапка */
+.header { width: 100%; height: 100px; overflow: hidden; }
+.header__banner { width: 100%; height: 100%; object-fit: cover; }
 
-/* --- ОСНОВНОЙ КОНТЕЙНЕР (Flexbox) --- */
-.main-container {
-    display: flex;
-    max-width: 1200px;
-    margin: 20px auto;
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
+/* Макет (Flexbox) */
+.page { display: flex; flex-wrap: wrap; align-items: stretch; margin-top: 10px; }
+.sidebar { flex: 0 0 230px; padding: 12px 10px; background: #c8fdff; }
+.content { flex: 1 1 0; min-width: 0; padding: 12px 15px; background: #f7fdff; }
 
-/* --- ЛЕВОЕ МЕНЮ (Sidebar) --- */
-.sidebar {
-    flex: 0 0 250px; /* Фиксированная ширина 250px */
-    background-color: #e0f7fa;
-    padding: 20px;
-    border-right: 1px solid #ccc;
-}
+/* Меню */
+.logo { display: block; margin-bottom: 18px; }
+.menu__title { margin: 14px 0 6px; font-size: 13px; font-weight: bold; color: #1a1a8c; }
+.menu__link--blue { color: #0000cc; }
+.menu__list { margin: 0; padding-left: 0; list-style: none; }
+.menu__list--numbered { padding-left: 18px; list-style: decimal; }
+.menu__list--dots { padding-left: 18px; list-style: disc; }
+.menu__list li { margin-bottom: 4px; }
 
-.logo {
-    margin-bottom: 20px;
-}
+/* Контент */
+.content__title { margin: 0 0 8px; font-size: 14px; font-weight: normal; color: #000080; }
+.content__heading { margin: 8px 0; font-size: 15px; color: #000080; }
+.content__text { margin: 0 0 15px; font-size: 12px; color: #000080; text-align: justify; }
 
-.logo img {
-    max-width: 100%;
-}
-
-.sidebar h3 {
-    color: #000080;
-    margin: 15px 0 10px;
-}
-
-.sidebar ul {
-    list-style-type: none;
-}
-
-.sidebar li {
-    margin-bottom: 5px;
-}
-
-/* Ссылки в меню */
-.sidebar a {
-    color: #006064;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* Эффект при наведении (требование из контрольного задания) */
-.sidebar a:hover {
-    color: red;
-    text-decoration: underline;
-}
-
-/* --- ПРАВАЯ ЧАСТЬ (Контент) --- */
-.content {
-    flex: 1; /* Занимает все оставшееся пространство */
-    padding: 20px;
-    background-color: #f9f9f9;
-}
-
-.content h2 {
-    color: #000080;
-    margin-bottom: 10px;
-}
-
-.content p {
-    margin-bottom: 20px;
-    line-height: 1.5;
-}
-
-/* --- СЕТКА ДЛЯ КАРТИНОК В КОНТЕНТЕ (Flexbox) --- */
+/* =========================================
+   ГАЛЕРЕЯ (ЛЕСЕНКА ДЛЯ 6 КАРТИНОК)
+   ========================================= */
 .gallery {
-    display: flex;
-    flex-wrap: wrap; /* Разрешаем перенос на новую строку */
-    gap: 15px;
-    justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start; /* Важно для лесенки! */
+  row-gap: 20px;
+  margin-top: 20px;
 }
 
-.gallery img {
-    width: calc(50% - 15px); /* По 2 картинки в ряд */
-    height: auto;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+.gallery__item {
+  flex: 0 0 32%; /* 3 колонки в ряд */
+  border: 1px solid #ccc;
+  padding: 3px;
+  background: #fff;
 }
 
-/* --- СЕТКА ДЛЯ ПРОЕКТОВ (Страница townhouse.html) --- */
-.projects-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+.gallery__item img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
 }
 
-.project-card {
-    flex: 0 0 calc(50% - 20px); /* По 2 карточки в ряд */
-    background: #fff;
-    border: 1px solid #ddd;
-    padding: 15px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+/* Настраиваем смещения для лесенки */
+.gallery__item:nth-child(2),
+.gallery__item:nth-child(5) {
+  margin-top: 50px; /* Вторая и пятая картинки ниже */
 }
 
-.project-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    margin-bottom: 10px;
+.gallery__item:nth-child(3),
+.gallery__item:nth-child(6) {
+  margin-top: 100px; /* Третья и шестая еще ниже */
 }
 
-.project-card h3 {
-    font-size: 16px;
-    color: #000080;
-    margin-bottom: 5px;
-}
-
-.project-card p {
-    font-size: 13px;
-    margin-bottom: 10px;
-}
-
-.specs {
-    background: #f0f0f0;
-    padding: 10px;
-    font-size: 13px;
-}
-
-/* --- ПОДВАЛ (Flexbox) --- */
-footer {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #333;
-    color: #fff;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.footer-section {
-    flex: 1;
-    min-width: 200px;
-    background: #444;
-    padding: 15px;
-    text-align: center;
-}
-
-/* --- АДАПТИВНОСТЬ (Медиа-запросы) --- */
+/* Адаптивность */
 @media (max-width: 768px) {
-    .main-container {
-        flex-direction: column; /* Меню встает сверху контента */
-    }
-    .sidebar {
-        flex: 1 1 100%;
-        border-right: none;
-        border-bottom: 1px solid #ccc;
-    }
-    .gallery img, .project-card {
-        width: 100%; /* Карточки в одну колонку */
-        flex: 1 1 100%;
-    }
+  .sidebar { flex: 0 0 100%; border-bottom: 1px solid #ccc; }
+  .gallery__item { flex: 0 0 48%; margin-top: 0 !important; }
+}
+
+@media (max-width: 480px) {
+  .gallery__item { flex: 0 0 100%; }
+}
+
+/* =========================================
+   КАРТОЧКИ ПРОЕКТОВ (townhouse.html)
+   ========================================= */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; /* Распределяем по краям */
+  gap: 20px; /* Расстояние между карточками */
+  margin-top: 20px;
+}
+
+.card {
+  flex: 0 0 calc(50% - 10px); /* Ровно 2 колонки */
+  background: #ffffff;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column; /* Чтобы параметры всегда были внизу */
+}
+
+.card__image {
+  width: 100%;
+  height: 200px; /* Высота картинки */
+  object-fit: cover; /* Чтобы картинки не искажались */
+  border-bottom: 1px solid #eee;
+}
+
+.card__desc {
+  padding: 15px;
+  text-align: center;
+  flex-grow: 1; /* Растягивает блок описания, прижимая параметры вниз */
+}
+
+.card__name {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000080;
+}
+
+.card__desc p {
+  margin: 0;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.card__specs {
+  background: #e6e6fa; /* Светло-сиреневый фон для параметров */
+  border-top: 1px solid #fff;
+}
+
+.card__spec {
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: #333;
+}
+
+/* Адаптивность: на телефонах карточки встают в 1 колонку */
+@media (max-width: 768px) {
+  .card {
+    flex: 0 0 100%;
+  }
 }

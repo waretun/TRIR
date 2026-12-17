@@ -1,29 +1,265 @@
 /* Общие стили */
-body { font-family: Arial, sans-serif; margin: 0; }
+body { 
+    font-family: 'Times New Roman', Times, serif; /* Шрифт как в методичке */
+    margin: 0; 
+    font-size: 14px;
+}
 
 /* Стили левого меню */
-.menu-body { background-color: #e0f7fa; padding: 10px; }
-.logo { text-align: center; border-bottom: 2px solid #006064; margin-bottom: 20px; }
-.logo h2 { margin: 5px 0; color: #006064; }
-.logo h2 span { color: #ff6f00; }
-.logo p { margin: 0; font-size: 11px; color: #00838f; letter-spacing: 1px; }
-.nav-list { list-style-type: none; padding: 0; }
+.menu-body { 
+    background-color: #e0f7fa; /* Светло-голубой фон */
+    padding: 10px; 
+}
+.logo { 
+    text-align: center; 
+    border-bottom: 1px solid #000080; 
+    margin-bottom: 15px; 
+    padding-bottom: 10px;
+}
+.logo h2 { 
+    margin: 5px 0; 
+    color: #ff0000; /* Красный цвет как на рис. 8 */
+    font-family: Arial, sans-serif;
+}
+.logo p { 
+    margin: 0; 
+    font-size: 10px; 
+    color: #000080; 
+    letter-spacing: 1px; 
+}
+.nav-list { 
+    list-style-type: none; 
+    padding: 0; 
+    margin: 0 0 15px 0;
+}
+.nav-list li { 
+    margin-bottom: 5px; 
+    font-size: 13px;
+}
+h3 { 
+    color: #000080; /* Синие заголовки */
+    font-size: 15px; 
+    margin: 10px 0 5px 0;
+}
 
 /* Стили контента */
-.content-body { padding: 20px; }
-.catalog-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+.content-body { 
+    padding: 15px 25px; 
+    background-color: #ffffff;
+}
+.catalog-grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    margin-top: 20px;
+}
 
 /* Карточка дома */
-.project-card { border: 1px solid #ccc; padding: 15px; width: 250px; background: #f9f9f9; }
-.project-card img { width: 100%; height: 160px; object-fit: cover; border: 1px solid #ddd; }
-.project-card h3 { margin: 10px 0 5px 0; font-size: 16px; }
-.project-card .specs { background-color: #e0f7fa; padding: 5px; font-size: 12px; margin: 0; }
+.project-card { 
+    border: 1px solid #ccc; 
+    padding: 10px; 
+    width: 210px; 
+    background: #fff; 
+}
+.project-card img { 
+    width: 100%; 
+    height: 140px; 
+    object-fit: cover; 
+    border: 1px solid #ddd; 
+}
+.project-card h3 { 
+    margin: 10px 0 5px 0; 
+    font-size: 14px; 
+    color: #000080;
+}
+.project-card p {
+    margin: 5px 0;
+    font-size: 12px;
+    line-height: 1.3;
+}
+.project-card .specs { 
+    background-color: #e0f7fa; /* Светло-голубой фон для характеристик */
+    padding: 5px; 
+    font-size: 12px; 
+    margin: 10px 0 0 0; 
+    color: #000;
+}
 
 /* Оглавление */
-.toc { background-color: #f1f1f1; padding: 10px; border-left: 4px solid #006064; margin-bottom: 20px; }
+.toc { 
+    background-color: transparent; 
+    padding: 0; 
+    border: none; 
+    margin-bottom: 20px; 
+    line-height: 1.5;
+}
+.toc a {
+    color: #008000; /* Зеленый цвет ссылок оглавления как на рис. 14 */
+}
 
-/* --- СТИЛИ ССЫЛОК (ПЗ 7) --- */
-a { color: #006064; text-decoration: none; font-weight: bold; }
-a:visited { color: #9e9e9e; }
-a:hover { color: #b71c1c; text-decoration: underline; }
-a:active { color: #000; }
+/* Таблицы */
+.price-table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    max-width: 600px; 
+    margin-bottom: 20px; 
+    font-size: 13px;
+}
+.price-table th { 
+    background-color: #007bff; /* Синяя шапка таблицы */
+    color: white; 
+    font-weight: bold;
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+.price-table td { 
+    border: 1px solid #ccc; 
+    padding: 8px; 
+    background-color: #e0f7fa; /* Светло-голубые ячейки */
+}
+
+/* Ссылки */
+a { 
+    color: #0000ff; /* Синий цвет гиперссылок */
+    text-decoration: underline; 
+}
+a:visited { 
+    color: #800080; 
+}
+a:hover { 
+    color: #ff0000; 
+    text-decoration: none;
+}
+
+/* Заголовки контента */
+h1 {
+    color: #000080;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+h2 {
+    color: #000080;
+    font-size: 18px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+/* =========================================
+   СТИЛИ ДЛЯ ТАБЛИЦЫ ПРОЕКТОВ (ЛР6)
+   ========================================= */
+.projects-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.projects-table td {
+    width: 33.33%; /* Ровно 3 колонки */
+    border: 1px solid #ccc;
+    padding: 10px;
+    vertical-align: top;
+    background: #fff;
+}
+
+.projects-table img {
+    width: 100%;
+    height: 120px; /* Высота картинок */
+    object-fit: cover;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+.projects-table h4 {
+    margin: 0 0 5px 0;
+    color: #000080;
+    font-size: 14px;
+}
+
+.projects-table p {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    color: #333;
+}
+
+.projects-table .specs {
+    background: #e6e6fa;
+    padding: 5px;
+    font-size: 12px;
+}
+/* =========================================
+   СТИЛИ ДЛЯ ТАБЛИЦЫ ПРОЕКТОВ (ЛР6)
+   ========================================= */
+.projects-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.projects-table td {
+    width: 33.33%;
+    border: 1px solid #ccc;
+    padding: 10px;
+    vertical-align: top;
+    background: #fff;
+}
+
+.projects-table img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+.projects-table h4 {
+    margin: 0 0 5px 0;
+    color: #000080;
+    font-size: 14px;
+    text-decoration: underline; /* Подчеркивание как у ссылки */
+}
+
+.projects-table p {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    color: #333;
+}
+
+.projects-table .specs {
+    background: #e6e6fa;
+    padding: 5px;
+    font-size: 12px;
+}
+
+/* =========================================
+   ГИПЕРССЫЛКИ (ЦВЕТА КАК НА РИС. 20)
+   ========================================= */
+
+/* Обычное состояние ссылки (Синий) */
+a, 
+a:visited {
+    color: #0000cc; 
+    text-decoration: none;
+}
+
+/* Состояние при наведении (Красный) */
+a:hover {
+    color: #ff0000; 
+    text-decoration: underline;
+}
+
+/* Делаем так, чтобы ссылка охватывала картинку и заголовок */
+.project-link {
+    display: block; 
+    margin-bottom: 10px;
+}
+
+/* Убираем рамку у картинки внутри ссылки, чтобы не было синей обводки */
+.project-link img {
+    border: 1px solid #ddd; /* Оставляем только серую рамку */
+    transition: border-color 0.3s;
+}
+
+/* При наведении на ссылку, рамка картинки тоже краснеет (по желанию) */
+.project-link:hover img {
+    border-color: #ff0000;
+}

@@ -1,98 +1,123 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Проекты таунхаусов</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проекты таунхаусов и блокированных домов — MyHouse.ru</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="wrapper">
 
-    <!-- Шапка (та же самая) -->
-    <header></header>
+    <!-- Шапка -->
+    <header class="header">
+      <img class="header__banner" src="img/shapka_div.jpg" alt="Шапка сайта">
+    </header>
 
-    <div class="main-container">
-        
-        <!-- Меню -->
-        <aside class="sidebar">
-            <div class="logo">
-                <a href="index.html">
-                    <img src="img/logo.png" alt="MyHouse.ru">
-                </a>
+    <div class="page">
+
+      <!-- Левое меню -->
+      <aside class="sidebar">
+        <a class="logo" href="index.html">
+          <img src="img/logo.png" alt="MyHouse.ru — Каталог проектов">
+        </a>
+
+        <h3 class="menu__title">
+          <a class="menu__link--blue" href="#">Заказать проект</a>
+        </h3>
+
+        <h3 class="menu__title">Категории проектов</h3>
+        <ol class="menu__list menu__list--numbered">
+          <li><a href="townhouse.html">Проекты таунхаусов и блокированных домов</a></li>
+          <li><a href="#">Проекты домов на две семьи</a></li>
+          <li><a href="#">Проекты узких домов</a></li>
+          <li><a href="#">Проекты бань</a></li>
+        </ol>
+
+        <h3 class="menu__title">Каталог архитектурных проектов</h3>
+        <ul class="menu__list menu__list--dots">
+          <li><a href="#">Проекты кирпичных домов</a></li>
+          <li><a href="#">Проекты домов из газобетона и пенобетона</a></li>
+          <li><a href="#">Проекты домов из бруса и бревна</a></li>
+          <li><a href="#">Проекты каркасных домов</a></li>
+        </ul>
+
+        <h3 class="menu__title">Площади домов</h3>
+        <ul class="menu__list menu__list--dots">
+          <li><a href="#">до 150 м<sup>2</sup></a></li>
+          <li><a href="#">от 150 до 250 м<sup>2</sup></a></li>
+          <li><a href="#">от 250 до 400 м<sup>2</sup></a></li>
+          <li><a href="#">от 400 м<sup>2</sup></a></li>
+        </ul>
+
+        <h3 class="menu__title">
+          <a class="menu__link--blue" href="#">Садовые участки</a>
+        </h3>
+      </aside>
+
+      <!-- Контент -->
+      <main class="content">
+        <h2 class="content__title">Проекты таунхаусов и блокированных домов</h2>
+        <p class="content__text">
+          В данном разделе каталога проектов загородных домов размещена выборка архитектурных
+          проектов таунхаусов, домов с возможностью пристройки, блокировки.
+        </p>
+
+        <!-- Сетка карточек (2 колонки) -->
+        <div class="cards">
+
+          <!-- Карточка 1 -->
+          <article class="card">
+            <img class="card__image" src="img/dom1.jpg" alt="Проект D-152-1D">
+            <div class="card__desc">
+              <h4 class="card__name">Проект D-152-1D</h4>
+              <p>Архитектурный проект дома из бруса. Небольшой, но очень уютный</p>
             </div>
-            
-            <h3>Категории проектов</h3>
-            <ul>
-                <li><a href="townhouse.html">Проекты таунхаусов и блокированных домов</a></li>
-                <li><a href="#">Проекты домов на две семьи</a></li>
-                <li><a href="#">Проекты узких домов</a></li>
-                <li><a href="#">Проекты бань</a></li>
-            </ul>
-        </aside>
-
-        <!-- Контент страницы проектов -->
-        <main class="content">
-            <h2>Проекты таунхаусов и блокированных домов</h2>
-            <p>В данном разделе каталога проектов загородных домов размещена выборка архитектурных проектов таунхаусов, домов с возможностью пристройки, блокировки.</p>
-            
-            <!-- Сетка карточек (Flexbox) -->
-            <div class="projects-grid">
-                
-                <!-- Карточка 1 -->
-                <div class="project-card">
-                    <img src="img/dom1.jpg" alt="Проект D-152-1D">
-                    <h3>Проект D-152-1D</h3>
-                    <p>Архитектурный проект дома из бруса. Небольшой, но очень уютный.</p>
-                    <div class="specs">
-                        <b>Площадь:</b> 154.5 м²<br>
-                        <b>Стены:</b> дерево
-                    </div>
-                </div>
-
-                <!-- Карточка 2 -->
-                <div class="project-card">
-                    <img src="img/dom2.jpg" alt="Проект H-173-1P">
-                    <h3>Проект H-173-1P</h3>
-                    <p>Дом двухэтажный, с двускатной кровлей.</p>
-                    <div class="specs">
-                        <b>Площадь:</b> 173.2 м²<br>
-                        <b>Стены:</b> пенобетон
-                    </div>
-                </div>
-
-                <!-- Карточка 3 -->
-                <div class="project-card">
-                    <img src="img/dom3.jpg" alt="Проект V-208-1P">
-                    <h3>Проект V-208-1P</h3>
-                    <p>Не очень большой, но очень уютный дом для всей семьи.</p>
-                    <div class="specs">
-                        <b>Площадь:</b> 207.8 м²<br>
-                        <b>Стены:</b> пенобетон
-                    </div>
-                </div>
-
-                <!-- Карточка 4 -->
-                <div class="project-card">
-                    <img src="img/dom4.jpg" alt="Проект R-280-1D">
-                    <h3>Проект R-280-1D</h3>
-                    <p>Деревянный проект из бруса с гаражом на 1 а/м.</p>
-                    <div class="specs">
-                        <b>Площадь:</b> 278 м²<br>
-                        <b>Стены:</b> дерево
-                    </div>
-                </div>
-
+            <div class="card__specs">
+              <div class="card__spec">Площадь: 154.5 м<sup>2</sup><br>Стены: дерево</div>
             </div>
-        </main>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="card">
+            <img class="card__image" src="img/dom2.jpg" alt="Проект H-173-1P">
+            <div class="card__desc">
+              <h4 class="card__name">Проект H-173-1P</h4>
+              <p>Дом двухэтажный, с двускатной кровлей.</p>
+            </div>
+            <div class="card__specs">
+              <div class="card__spec">Площадь: 173.2 м<sup>2</sup><br>Стены: пенобетон</div>
+            </div>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="card">
+            <img class="card__image" src="img/dom3.jpg" alt="Проект V-208-1P">
+            <div class="card__desc">
+              <h4 class="card__name">Проект V-208-1P</h4>
+              <p>Не очень большой, но очень уютный дом для всей семьи, подходящий как для города, так и для дачи...</p>
+            </div>
+            <div class="card__specs">
+              <div class="card__spec">Площадь: 207.8 м<sup>2</sup><br>Стены: пенобетон</div>
+            </div>
+          </article>
+
+          <!-- Карточка 4 -->
+          <article class="card">
+            <img class="card__image" src="img/dom4.jpg" alt="Проект R-280-1D">
+            <div class="card__desc">
+              <h4 class="card__name">Проект R-280-1D</h4>
+              <p>Деревянный проект из бруса с гаражом на 1 а/м.</p>
+            </div>
+            <div class="card__specs">
+              <div class="card__spec">Площадь: 278 м<sup>2</sup><br>Стены: дерево</div>
+            </div>
+          </article>
+
+        </div>
+      </main>
+
     </div>
-
-    <!-- Подвал -->
-    <footer>
-        <div class="footer-section">Секция футера 1</div>
-        <div class="footer-section">Секция футера 2</div>
-        <div class="footer-section">Секция футера 3</div>
-        <div class="footer-section">Секция футера 4</div>
-    </footer>
-
+  </div>
 </body>
 </html>

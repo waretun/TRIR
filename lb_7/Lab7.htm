@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Калькулятор</title>
+    <title>Калькулятор - Вариант 7</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -35,7 +35,7 @@
         }
         
         /* Стили для ячеек с кнопками */
-        table.digits td, table.signs td {
+        table.digits td, table.signs td, table.math-funcs td {
             background-color: #ccc;
             text-align: center;
             width: 60px;
@@ -43,7 +43,7 @@
             font-size: 24px;
             cursor: pointer;
             border: 1px solid #fff;
-            user-select: none; /* Чтобы текст не выделялся при клике */
+            user-select: none;
         }
         
         /* Стили для поля результата */
@@ -58,8 +58,16 @@
             white-space: nowrap;
         }
         
-        table.digits { border-collapse: collapse; }
-        table.signs { border-collapse: collapse; }
+        /* Стили для панели функций */
+        table.math-funcs {
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        table.math-funcs td {
+            background-color: #e6e6e6;
+            font-size: 14px; /* Шрифт поменьше, чтобы влезло */
+            height: 40px;
+        }
     </style>
 </head>
 <body>
@@ -68,6 +76,19 @@
         <h2>Калькулятор</h2>
 
         <table class="main-table">
+            <!-- Панель математических функций (Вариант 7) -->
+            <tr>
+                <td colspan="2">
+                    <table class="math-funcs" id="math-funcs">
+                        <tr>
+                            <td id="f_abs">abs</td>
+                            <td id="f_pi">π</td>
+                            <td id="f_floor">floor</td>
+                            <td id="f_pow">pow</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
             <tr>
                 <td colspan="2">
                     <!-- Ячейка результата -->
@@ -90,7 +111,9 @@
                         <tr><td>/</td><td>*</td></tr>
                         <tr><td>-</td><td>+</td></tr>
                         <tr><td>(</td><td>)</td></tr>
-                        <tr><td id="clear">C</td><td id="calculate">=</td></tr>
+                        <!-- Кнопка запятой для Math.pow(a, b) -->
+                        <tr><td>,</td><td id="clear">C</td></tr>
+                        <tr><td colspan="2" id="calculate">=</td></tr>
                     </table>
                 </td>
             </tr>
@@ -98,26 +121,42 @@
     </div>
 
     <script>
-        // Функция, выполняемая по окончании загрузки страницы
         window.onload = function() {
             var oDigits = document.getElementById('digits');
             var oSigns = document.getElementById('signs');
+            var oMathFuncs = document.getElementById('math-funcs');
             var oResult = document.getElementById('result');
             var oClear = document.getElementById('clear');
             var oCalc = document.getElementById('calculate');
 
             // Обработчик клика по цифрам и знакам
             oDigits.onclick = oSigns.onclick = function(e) {
-                var elem = null;
+                var elem = e ? e.target : window.event.srcElement;
                 
-                // Кросс-браузерное получение элемента
-                if (e) elem = e.target;
-                else elem = window.event.srcElement;
-
                 if (elem && elem.tagName.toLowerCase() == 'td') {
-                    // Проверяем, не является ли эта ячейка кнопкой "C" или "="
                     if (elem.id !== 'clear' && elem.id !== 'calculate') {
                         oResult.innerHTML += elem.innerHTML;
+                    }
+                }
+            };
+
+            // Обработчик клика по математическим функциям (Вариант 7)
+            oMathFuncs.onclick = function(e) {
+                var elem = e ? e.target : window.event.srcElement;
+                if (elem && elem.tagName.toLowerCase() == 'td') {
+                    var funcName = "";
+                    switch(elem.id) {
+                        case 'f_abs': funcName = 'Math.abs'; break;
+                        case 'f_pi': funcName = 'Math.PI'; break;
+                        case 'f_floor': funcName = 'Math.floor'; break;
+                        case 'f_pow': funcName = 'Math.pow'; break;
+                    }
+                    
+                    // Для функций добавляем скобку, для константы (PI) просто значение
+                    if (elem.id === 'f_pi') {
+                        oResult.innerHTML += funcName;
+                    } else {
+                        oResult.innerHTML += funcName + '(';
                     }
                 }
             };
@@ -125,11 +164,11 @@
             // Обработка кнопки "="
             oCalc.onclick = function(e) {
                 if (!e) e = window.event;
-                e.cancelBubble = true; // Запрещаем передачу события родителю
+                e.cancelBubble = true;
                 try {
                     oResult.innerHTML = eval(oResult.innerHTML);
                 } catch (ex) {
-                    // Если ошибка (например, неверные скобки), ничего не делаем
+                    // Если ошибка, ничего не делаем
                 }
             };
 
@@ -140,8 +179,8 @@
                 oResult.innerHTML = ""; 
             };
 
-            // Самостоятельное задание: Изменение цвета при нажатии
-            var cells = document.querySelectorAll('.digits td, .signs td');
+            // Изменение цвета при нажатии (Самостоятельное задание)
+            var cells = document.querySelectorAll('.digits td, .signs td, .math-funcs td');
             cells.forEach(function(cell) {
                 if (cell.id !== 'clear' && cell.id !== 'calculate') {
                     cell.onmousedown = function() {
@@ -151,7 +190,7 @@
                         this.style.color = '';
                     };
                     cell.onmouseout = function() {
-                        this.style.color = ''; // Если мышку увели, возвращаем цвет
+                        this.style.color = '';
                     };
                 }
             });

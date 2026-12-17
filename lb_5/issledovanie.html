@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Исследование HTML5</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили для этой страницы, чтобы кнопки были красными как на рис. 14 */
+        body { background: #fff2e3; }
+        button {
+            background: #ff6b6b; color: #fff; font-size: 18px;
+            border-width: 0; padding: 10px 15px; margin: 20px 0;
+            border-radius: 20px; cursor: pointer; outline: none;
+        }
+        button:hover { background: #c44d58; }
+    </style>
+</head>
+<body class="content-body">
+    <form action="#" method="GET">
+        <fieldset>
+            <legend>Анкетные данные</legend>
+            <p><label for="name">Введите имя</label>
+            <input type="text" name="name" id="name" placeholder="ваше имя"></p>
+
+            <p><label for="email">Введите электронную почту* </label>
+            <input type="email" name="email" id="email" required></p>
+
+            <p>Ваш телефон <input type="tel"></p>
+
+            <p><label>Ваш возраст
+                <input type="number" min="0" max="110">
+            </label></p>
+
+            <p><input type="password" maxlength="10"></p>
+            <button type="submit">Отправить</button>
+            <button type="reset">Сбросить</button>
+        </fieldset>
+    </form>
+
+    <form action="#" method="GET">
+        <p><input type="date" value="2021-09-01"></p>
+        <p><input type="month" value="2021-09"></p>
+        <p><input type="time" value="13:25"></p>
+        <p><input type="range"></p>
+        <p><input type="color"></p>
+        <p><input type="file"></p>
+        <p><input type="url" name="" id=""></p>
+        <button type="submit">Отправить</button>
+        <button type="reset">Сбросить</button>
+    </form>
+</body>
+</html>

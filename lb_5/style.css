@@ -1,92 +1,144 @@
 body {
-    background-color: #f4f4f9;
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 20px;
-    text-align: center;
-    color: #333;
-}
-
-.container {
-    max-width: 800px;
-    margin: 0 auto;
+    font-family: "Times New Roman", serif;
+    font-size: 13px;
     background: #ffffff;
-    padding: 30px;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    border: 1px solid #ddd;
 }
 
-h1 { color: #333; margin-bottom: 20px; }
-
-.menu { margin: 20px 0; }
-
-.btn {
-    background-color: #4a4a4a;
-    color: white;
-    padding: 10px 20px;
-    text-decoration: none;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    margin: 5px;
-    display: inline-block;
-    font-size: 16px;
-}
-.btn:hover { background-color: #333; }
-.btn-clear { background-color: #888; }
-.btn-clear:hover { background-color: #666; }
-
-.big-btn { padding: 15px 30px; font-size: 18px; margin-top: 20px; }
-
-/* Формы */
-.test-form, .order-form, .contact-form { text-align: left; margin: 20px 0; }
-
-.question, .contact-info, .result-info {
-    background: #f9f9f9;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 5px;
-    border: 1px solid #ddd;
-}
-
-label { display: block; margin: 10px 0; cursor: pointer; }
-
-input[type="text"], input[type="email"], input[type="tel"], 
-input[type="number"], input[type="password"], select, textarea {
-    width: 100%;
-    padding: 8px;
-    margin: 5px 0 15px 0;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+/* Шапка */
+.header {
+    background: #cdf3fb;
+    border-bottom: 1px solid #7fb3c4;
+    text-align: center;
+    font-weight: bold;
     font-size: 14px;
+    padding: 6px 0;
+}
+
+/* Общий блок: меню слева, контент справа */
+.wrapper {
+    display: flex;
+    align-items: stretch;
+    min-height: 95vh;
+}
+
+/* Левое меню */
+.sidebar {
+    width: 250px;
+    background: #aee5f2;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border-right: 1px solid #7fb3c4;
+}
+
+.logo img {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.menu-link a {
+    color: #cc6600;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.sidebar h3 {
+    font-size: 14px;
+    margin: 14px 0 6px;
+    color: #000;
+}
+
+.sidebar ol, .sidebar ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.sidebar li { margin-bottom: 4px; }
+
+.sidebar a {
+    color: #000080;
+    text-decoration: none;
+}
+
+.sidebar a:hover { text-decoration: underline; }
+
+.areas { list-style: circle; }
+
+/* Основная часть */
+.content {
+    display: flex;
+    flex: 1;
+    background: #fff8e1;
+    padding: 0;
     box-sizing: border-box;
 }
 
-input[type="radio"], input[type="checkbox"] { margin-right: 10px; }
-
-.form-buttons { text-align: center; margin-top: 30px; }
-
-/* Таблица для формы заказа (Рис. 10) */
-.order-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-.order-table td { padding: 8px; border: 1px solid #ccc; vertical-align: top; }
-.order-table td:first-child { width: 40%; font-weight: bold; text-align: right; }
-.order-table input[type="text"], .order-table input[type="tel"], 
-.order-table input[type="email"], .order-table select, .order-table textarea {
-    width: 95%; margin: 0;
+.content iframe {
+    flex: 1;
+    border: 0;
+    margin: 0;
+    padding: 0;
 }
 
-/* Fieldset (Рис. 12) */
-fieldset {
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 20px;
-    margin-bottom: 20px;
+/* Стили для формы внутри iframe (zakaz.html) */
+h2 { color: #000080; margin-top: 0; }
+p { margin: 5px 0; }
+a { color: #000080; }
+
+/* Таблица формы (как на рис. 10) */
+.order-table {
+    border-collapse: collapse;
+    margin-top: 10px;
+    width: 95%;
+    max-width: 600px;
+    border: 1px solid #7fb3c4;
 }
-legend { font-weight: bold; color: #333; padding: 0 5px; }
-fieldset button {
-    background: #4a4a4a; color: #fff; font-size: 14px;
-    border: none; padding: 8px 15px; margin: 10px 5px 0 0;
-    border-radius: 4px; cursor: pointer;
+
+.order-table td {
+    border: 1px solid #7fb3c4;
+    padding: 4px 6px;
+    vertical-align: middle;
+    background: #fffdf3;
 }
-fieldset button:hover { background: #333; }
+
+.order-table td.label {
+    width: 40%;
+    text-align: right;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #e0f7fa;
+}
+
+.order-table input[type="text"],
+.order-table input[type="email"],
+.order-table input[type="tel"] {
+    width: 95%;
+    font-size: 12px;
+    padding: 2px;
+}
+
+.order-table textarea {
+    width: 98%;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+.order-table select {
+    font-size: 12px;
+    padding: 2px;
+}
+
+/* Кнопки */
+.buttons {
+    margin-top: 12px;
+}
+
+.buttons input {
+    font-size: 12px;
+    padding: 3px 10px;
+    border: 1px solid #888;
+    background: #f0f0f0;
+    cursor: pointer;
+    margin-right: 5px;
+}
+.buttons input:hover { background: #e0e0e0; }
